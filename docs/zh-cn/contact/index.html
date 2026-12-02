@@ -40,18 +40,12 @@
 <div class="page-head"><div class="wrap"><div class="inner"><h1>联系我们</h1><p>欢迎咨询项目与业务合作。</p></div></div></div>
 <section class="section"><div class="wrap"><div class="inner split">
   <div class="reveal"><p class="label">Company</p><h2>联系方式</h2><div style="margin-top:32px"><dl class="defs"><div><dt>邮箱</dt><dd>admin@urbansoftware.co.kr</dd></div><div><dt>所在国家</dt><dd>大韩民国</dd></div><div><dt>回复方式</dt><dd>按收到咨询的顺序通过邮件回复</dd></div></dl></div></div>
-  <div class="reveal"><p class="label">Business Inquiry</p><h2 style="margin-bottom:32px">咨询表单</h2>
-  <form id="contactForm" class="form" novalidate data-to="admin@urbansoftware.co.kr" data-msg='{&quot;required&quot;:&quot;此项为必填。&quot;,&quot;email&quot;:&quot;请输入有效的邮箱地址。&quot;,&quot;short&quot;:&quot;请至少输入10个字符。&quot;,&quot;agree&quot;:&quot;需要您的同意。&quot;,&quot;sent&quot;:&quot;已打开邮件应用，请确认内容后发送。&quot;,&quot;lName&quot;:&quot;姓名&quot;,&quot;lCompany&quot;:&quot;公司或机构&quot;,&quot;lEmail&quot;:&quot;邮箱&quot;,&quot;lType&quot;:&quot;咨询类型&quot;}'>
-    <div class="field"><label for="f-name">姓名 <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-company">公司或机构</label><input id="f-company" name="company" autocomplete="organization"></div>
-    <div class="field"><label for="f-email">邮箱 <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-type">咨询类型 <span class="req">*</span></label><select id="f-type" name="type" required><option value="">请选择</option><option value="project">项目开发</option><option value="maintenance">运维与维护</option><option value="partner">业务合作</option><option value="etc">其他</option></select><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-message">咨询内容 <span class="req">*</span></label><textarea id="f-message" name="message" required></textarea><p class="errmsg" role="alert"></p></div>
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="check"><input id="f-agree" name="agree" type="checkbox" required><div><label for="f-agree">我同意为处理本次咨询而收集和使用个人信息（姓名、公司、邮箱）。所收集的信息不会用于咨询回复以外的用途。</label><p class="errmsg" role="alert"></p></div></div>
-    <div><button class="btn" type="submit">发送咨询</button></div>
-    <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-  </form></div>
+  <div class="reveal"><p class="label">Business Inquiry</p><h2 style="margin-bottom:20px">邮件咨询</h2>
+    <p class="status">请注明咨询类型、公司或机构名称及咨询内容，发送至以下邮箱。我们确认后将依次回复。</p>
+    <p class="mailbox">admin@urbansoftware.co.kr</p>
+    <div class="actions"><a class="btn" href="mailto:admin@urbansoftware.co.kr">发送邮件</a><button class="btn ghost" type="button" id="copyMail" data-mail="admin@urbansoftware.co.kr" data-done="已复制邮箱地址。">复制邮箱</button></div>
+    <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+  </div>
 </div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="inner">

@@ -88,12 +88,9 @@ export default {
     h1: '문의', lead: '프로젝트와 사업 제휴 문의를 받습니다.',
     info: { label: 'Company', h: '연락처', defs: [['이메일', 'admin@urbansoftware.co.kr'], ['소재국', '대한민국'], ['응대 방식', '문의 접수 후 순차적으로 이메일 회신']] },
     form: {
-      label: 'Business Inquiry', h: '문의 양식',
-      name: '이름', company: '회사·기관', email: '이메일', type: '문의 유형', message: '문의 내용',
-      types: [['', '선택해 주세요'], ['project', '프로젝트 개발'], ['maintenance', '운영·유지관리'], ['partner', '사업 제휴'], ['etc', '기타']],
-      agree: '문의 처리를 위한 개인정보(이름, 회사, 이메일) 수집·이용에 동의합니다. 수집한 정보는 문의 응대 외 용도로 사용하지 않습니다.',
-      submit: '문의 보내기', required: '필수 항목입니다.', emailErr: '올바른 이메일 주소를 입력해 주세요.', short: '10자 이상 입력해 주세요.', agreeErr: '동의가 필요합니다.',
-      sent: '메일 작성 창이 열렸습니다. 내용을 확인하고 전송해 주세요.'
+      label: 'Business Inquiry', h: '이메일 문의',
+      guide: '문의 유형과 회사·기관명, 내용을 적어 아래 주소로 보내 주세요. 확인 후 순차적으로 회신드립니다.',
+      mail: '메일 보내기', copy: '주소 복사', copied: '주소를 복사했습니다.'
     }
   },
 

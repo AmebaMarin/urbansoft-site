@@ -40,18 +40,12 @@
 <div class="page-head"><div class="wrap"><div class="inner"><h1>Contact</h1><p>We accept inquiries about projects and partnerships.</p></div></div></div>
 <section class="section"><div class="wrap"><div class="inner split">
   <div class="reveal"><p class="label">Company</p><h2>Contact details</h2><div style="margin-top:32px"><dl class="defs"><div><dt>Email</dt><dd>admin@urbansoftware.co.kr</dd></div><div><dt>Country</dt><dd>Republic of Korea</dd></div><div><dt>Response</dt><dd>We reply by email in the order inquiries are received</dd></div></dl></div></div>
-  <div class="reveal"><p class="label">Business Inquiry</p><h2 style="margin-bottom:32px">Inquiry form</h2>
-  <form id="contactForm" class="form" novalidate data-to="admin@urbansoftware.co.kr" data-msg='{&quot;required&quot;:&quot;This field is required.&quot;,&quot;email&quot;:&quot;Enter a valid email address.&quot;,&quot;short&quot;:&quot;Enter at least 10 characters.&quot;,&quot;agree&quot;:&quot;Your consent is required.&quot;,&quot;sent&quot;:&quot;Your email app has opened. Please review the message and send it.&quot;,&quot;lName&quot;:&quot;Name&quot;,&quot;lCompany&quot;:&quot;Company or institution&quot;,&quot;lEmail&quot;:&quot;Email&quot;,&quot;lType&quot;:&quot;Inquiry type&quot;}'>
-    <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-company">Company or institution</label><input id="f-company" name="company" autocomplete="organization"></div>
-    <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-type">Inquiry type <span class="req">*</span></label><select id="f-type" name="type" required><option value="">Select</option><option value="project">Project development</option><option value="maintenance">Operations and maintenance</option><option value="partner">Partnership</option><option value="etc">Other</option></select><p class="errmsg" role="alert"></p></div>
-    <div class="field"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" required></textarea><p class="errmsg" role="alert"></p></div>
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="check"><input id="f-agree" name="agree" type="checkbox" required><div><label for="f-agree">I agree to the collection and use of my personal data (name, company, email) to handle this inquiry. It will not be used for any other purpose.</label><p class="errmsg" role="alert"></p></div></div>
-    <div><button class="btn" type="submit">Send inquiry</button></div>
-    <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-  </form></div>
+  <div class="reveal"><p class="label">Business Inquiry</p><h2 style="margin-bottom:20px">Email inquiry</h2>
+    <p class="status">Please send your inquiry type, company or institution, and message to the address below. We will reply in order of receipt.</p>
+    <p class="mailbox">admin@urbansoftware.co.kr</p>
+    <div class="actions"><a class="btn" href="mailto:admin@urbansoftware.co.kr">Send email</a><button class="btn ghost" type="button" id="copyMail" data-mail="admin@urbansoftware.co.kr" data-done="Address copied.">Copy address</button></div>
+    <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+  </div>
 </div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="inner">

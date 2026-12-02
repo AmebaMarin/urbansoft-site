@@ -88,12 +88,9 @@ export default {
     h1: 'Contact', lead: 'We accept inquiries about projects and partnerships.',
     info: { label: 'Company', h: 'Contact details', defs: [['Email', 'admin@urbansoftware.co.kr'], ['Country', 'Republic of Korea'], ['Response', 'We reply by email in the order inquiries are received']] },
     form: {
-      label: 'Business Inquiry', h: 'Inquiry form',
-      name: 'Name', company: 'Company or institution', email: 'Email', type: 'Inquiry type', message: 'Message',
-      types: [['', 'Select'], ['project', 'Project development'], ['maintenance', 'Operations and maintenance'], ['partner', 'Partnership'], ['etc', 'Other']],
-      agree: 'I agree to the collection and use of my personal data (name, company, email) to handle this inquiry. It will not be used for any other purpose.',
-      submit: 'Send inquiry', required: 'This field is required.', emailErr: 'Enter a valid email address.', short: 'Enter at least 10 characters.', agreeErr: 'Your consent is required.',
-      sent: 'Your email app has opened. Please review the message and send it.'
+      label: 'Business Inquiry', h: 'Email inquiry',
+      guide: 'Please send your inquiry type, company or institution, and message to the address below. We will reply in order of receipt.',
+      mail: 'Send email', copy: 'Copy address', copied: 'Address copied.'
     }
   },
 

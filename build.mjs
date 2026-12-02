@@ -84,24 +84,17 @@ ${cta(t.home.cta)}`;
 ${cta(t.home.cta)}`;
   },
   contact(t) {
-    const c = t.contact, f = c.form;
-    const msg = { required: f.required, email: f.emailErr, short: f.short, agree: f.agreeErr, sent: f.sent, lName: f.name, lCompany: f.company, lEmail: f.email, lType: f.type };
-    const err = '<p class="errmsg" role="alert"></p>';
+    const c = t.contact, f = c.form, mail = 'admin@urbansoftware.co.kr';
+    // 정적 사이트라 양식 전송 서버가 없음 → 이메일 주소 + 메일 앱 열기 + 주소 복사 (메일 앱이 없는 PC용)
     return `${pageHead(c)}
 <section class="section"><div class="wrap"><div class="inner split">
   <div class="reveal"><p class="label">${esc(c.info.label)}</p><h2>${esc(c.info.h)}</h2><div style="margin-top:32px">${defs(c.info.defs)}</div></div>
-  <div class="reveal"><p class="label">${esc(f.label)}</p><h2 style="margin-bottom:32px">${esc(f.h)}</h2>
-  <form id="contactForm" class="form" novalidate data-to="admin@urbansoftware.co.kr" data-msg='${esc(JSON.stringify(msg)).replace(/&quot;/g, '&quot;')}'>
-    <div class="field"><label for="f-name">${esc(f.name)} <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required>${err}</div>
-    <div class="field"><label for="f-company">${esc(f.company)}</label><input id="f-company" name="company" autocomplete="organization"></div>
-    <div class="field"><label for="f-email">${esc(f.email)} <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required>${err}</div>
-    <div class="field"><label for="f-type">${esc(f.type)} <span class="req">*</span></label><select id="f-type" name="type" required>${f.types.map(([v, s]) => `<option value="${v}">${esc(s)}</option>`).join('')}</select>${err}</div>
-    <div class="field"><label for="f-message">${esc(f.message)} <span class="req">*</span></label><textarea id="f-message" name="message" required></textarea>${err}</div>
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="check"><input id="f-agree" name="agree" type="checkbox" required><div><label for="f-agree">${esc(f.agree)}</label>${err}</div></div>
-    <div><button class="btn" type="submit">${esc(f.submit)}</button></div>
-    <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-  </form></div>
+  <div class="reveal"><p class="label">${esc(f.label)}</p><h2 style="margin-bottom:20px">${esc(f.h)}</h2>
+    <p class="status">${esc(f.guide)}</p>
+    <p class="mailbox">${mail}</p>
+    <div class="actions"><a class="btn" href="mailto:${mail}">${esc(f.mail)}</a><button class="btn ghost" type="button" id="copyMail" data-mail="${mail}" data-done="${esc(f.copied)}">${esc(f.copy)}</button></div>
+    <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+  </div>
 </div></div></section>`;
   }
 };

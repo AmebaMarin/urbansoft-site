@@ -113,19 +113,10 @@ h3{font-size:19px;line-height:1.4;font-weight:700}
 .cta .btn{background:#fff;color:var(--primary);border-color:#fff}
 .cta .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* Form */
-.form{display:grid;gap:22px;max-width:640px}
-.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.field .req{color:var(--accent)}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:var(--radius);background:#fff;color:var(--text);min-height:48px}
-textarea{min-height:160px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
-.field.err input,.field.err select,.field.err textarea{border-color:#b91c1c}
-.errmsg{color:#b91c1c;font-size:14px;margin-top:6px;min-height:0}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--secondary)}
-.check input{width:20px;height:20px;min-height:0;margin-top:4px;flex:none}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+/* Contact */
 .status{font-size:15px;color:var(--secondary)}
+.mailbox{margin-top:20px;font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--text);word-break:break-all;user-select:all}
+#copyStatus{margin-top:12px}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s4);font-size:14px;color:var(--muted)}

@@ -32,37 +32,14 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('in'); });
   }
 
-  /* 문의 양식: 클라이언트 검증 + mailto 전송 (서버 연결 전 임시 방식) */
-  var form = d.getElementById('contactForm');
-  if (form) {
-    var msg = JSON.parse(form.getAttribute('data-msg'));
-    var to = form.getAttribute('data-to');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ok = true, f = form.elements;
-      function mark(name, bad, text) {
-        var box = f[name].closest('.field') || f[name].closest('.check');
-        var out = box.querySelector('.errmsg');
-        box.classList.toggle('err', bad);
-        if (out) out.textContent = bad ? text : '';
-        if (bad) ok = false;
-      }
-      mark('name', !f.name.value.trim(), msg.required);
-      mark('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()), msg.email);
-      mark('type', !f.type.value, msg.required);
-      mark('message', f.message.value.trim().length < 10, msg.short);
-      mark('agree', !f.agree.checked, msg.agree);
-      if (f.website.value) return; /* 스팸 방지용 숨김 필드 */
-      if (!ok) { form.querySelector('.err input,.err select,.err textarea').focus(); return; }
-      var body = [
-        msg.lName + ': ' + f.name.value.trim(),
-        msg.lCompany + ': ' + f.company.value.trim(),
-        msg.lEmail + ': ' + f.email.value.trim(),
-        msg.lType + ': ' + f.type.options[f.type.selectedIndex].text,
-        '', f.message.value.trim()
-      ].join('\n');
-      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[' + f.type.options[f.type.selectedIndex].text + '] ' + f.name.value.trim()) + '&body=' + encodeURIComponent(body);
-      d.getElementById('formStatus').textContent = msg.sent;
+  /* 문의: 이메일 주소 복사 */
+  var copy = d.getElementById('copyMail');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var done = function () { d.getElementById('copyStatus').textContent = copy.getAttribute('data-done'); };
+      var text = copy.getAttribute('data-mail');
+      var old = function () { var t = d.createElement('textarea'); t.value = text; d.body.appendChild(t); t.select(); try { if (d.execCommand('copy')) done(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     });
   }
 })();

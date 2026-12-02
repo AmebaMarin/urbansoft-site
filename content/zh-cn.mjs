@@ -88,12 +88,9 @@ export default {
     h1: '联系我们', lead: '欢迎咨询项目与业务合作。',
     info: { label: 'Company', h: '联系方式', defs: [['邮箱', 'admin@urbansoftware.co.kr'], ['所在国家', '大韩民国'], ['回复方式', '按收到咨询的顺序通过邮件回复']] },
     form: {
-      label: 'Business Inquiry', h: '咨询表单',
-      name: '姓名', company: '公司或机构', email: '邮箱', type: '咨询类型', message: '咨询内容',
-      types: [['', '请选择'], ['project', '项目开发'], ['maintenance', '运维与维护'], ['partner', '业务合作'], ['etc', '其他']],
-      agree: '我同意为处理本次咨询而收集和使用个人信息（姓名、公司、邮箱）。所收集的信息不会用于咨询回复以外的用途。',
-      submit: '发送咨询', required: '此项为必填。', emailErr: '请输入有效的邮箱地址。', short: '请至少输入10个字符。', agreeErr: '需要您的同意。',
-      sent: '已打开邮件应用，请确认内容后发送。'
+      label: 'Business Inquiry', h: '邮件咨询',
+      guide: '请注明咨询类型、公司或机构名称及咨询内容，发送至以下邮箱。我们确认后将依次回复。',
+      mail: '发送邮件', copy: '复制邮箱', copied: '已复制邮箱地址。'
     }
   },
 
