@@ -1,8 +1,9 @@
 /* Design tokens */
 :root{
-  --primary:#111827; --secondary:#374151; --accent:#2563eb;
-  --bg:#ffffff; --bg-section:#f8fafc; --hero-bg:#1f2937; --border:#e5e7eb;
-  --text:#111827; --muted:#6b7280;
+  /* 검은 배경 + 파란 빛 (홈 첫 화면의 입자 구와 같은 색) */
+  --primary:#1d7fd6; --secondary:#b8cde6; --accent:#3aa8ff;
+  --bg:#000; --bg-section:#05080e; --hero-bg:#000; --border:rgba(58,168,255,.22);
+  --text:#eaf4ff; --muted:#7f9cc0; --panel:rgba(6,14,28,.72);
   --max:1280px; --content:1160px; --gutter:clamp(20px,4vw,40px);
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:112px;
   --radius:6px;
@@ -27,7 +28,7 @@ ul{list-style:none}
 .inner{max-width:var(--content);margin:0 auto}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);backdrop-filter:saturate(1.4) blur(8px)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);border-bottom:1px solid var(--border);backdrop-filter:saturate(1.4) blur(8px)}
 .bar{display:flex;align-items:center;height:68px;gap:var(--s4)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:16px}
 .brand img{flex:none;border-radius:7px}
@@ -39,7 +40,7 @@ ul{list-style:none}
 .lang{position:relative}
 .lang summary{list-style:none;cursor:pointer;font-size:14px;color:var(--secondary);padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);min-height:40px;display:flex;align-items:center}
 .lang summary::-webkit-details-marker{display:none}
-.lang ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:6px;box-shadow:0 8px 24px rgba(17,24,39,.08)}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--bg-section);border:1px solid var(--border);border-radius:var(--radius);padding:6px;box-shadow:0 8px 24px rgba(17,24,39,.08)}
 .lang a{display:block;padding:9px 12px;font-size:14px;border-radius:4px}
 .lang a:hover,.lang a[aria-current=true]{background:var(--bg-section)}
 .menu-btn{display:none;min-height:44px;min-width:44px;background:none;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;color:var(--text);font:inherit;font-size:14px;padding:0 14px}
@@ -106,11 +107,11 @@ h3{font-size:19px;line-height:1.4;font-weight:700}
 .page-head p{margin-top:var(--s2);color:var(--secondary);max-width:40em;font-size:18px}
 
 /* CTA */
-.cta{background:var(--primary);color:#fff;padding:var(--s5) 0}
+.cta{background:var(--bg-section);border-top:1px solid var(--border);color:#fff;padding:var(--s5) 0}
 .cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
 .cta h2{font-size:clamp(22px,2.6vw,30px);max-width:20em}
 .cta p{color:#cbd5e1;margin-top:8px}
-.cta .btn{background:#fff;color:var(--primary);border-color:#fff}
+.cta .btn{background:#fff;color:#000;border-color:#fff}
 .cta .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 /* Contact */
@@ -146,6 +147,30 @@ h3{font-size:19px;line-height:1.4;font-weight:700}
 .hero .eyebrow{animation-delay:0s}
 .facts{animation:rise 1s cubic-bezier(.16,1,.3,1) .6s both}
 
+/* Hero: 가운데 입자 구 + 양옆 사업 영역 패널 */
+.hero{position:relative;overflow:hidden;padding:56px 0 var(--s5)}
+.hero .wrap{position:relative;z-index:1}
+#orb{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(300px,44vmin) 1fr;grid-template-areas:"s0 orb s2" "s1 orb s3" "txt txt txt";gap:18px 3vw;align-items:center}
+.orb-spot{grid-area:orb;height:min(52vmin,460px);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.orb-brand{font-family:Consolas,"D2Coding",monospace;font-weight:700;font-size:clamp(22px,3.4vmin,36px);letter-spacing:.25em;margin-right:-.25em;color:#fff;text-shadow:0 0 14px rgba(58,168,255,.9),0 0 36px rgba(58,168,255,.4)}
+.orb-sub{font-family:Consolas,"D2Coding",monospace;font-size:12px;letter-spacing:.25em;margin-right:-.25em;color:#9cc7f5;margin-top:6px}
+.hero-text{grid-area:txt;margin-top:var(--s3)}
+.s0{grid-area:s0}.s1{grid-area:s1}.s2{grid-area:s2;text-align:right}.s3{grid-area:s3;text-align:right}
+.panel{display:block;text-align:left;border:1px solid rgba(58,168,255,.45);background:var(--panel);border-radius:10px;padding:18px 20px;box-shadow:inset 0 0 14px rgba(58,168,255,.12);backdrop-filter:blur(3px);transition:border-color .3s,box-shadow .3s,transform .3s;animation:rise 1s cubic-bezier(.16,1,.3,1) .5s both}
+.panel:hover{border-color:var(--accent);box-shadow:inset 0 0 18px rgba(58,168,255,.25),0 0 22px rgba(58,168,255,.35)}
+.panel .no{font-family:Consolas,"D2Coding",monospace;font-size:12px;letter-spacing:.2em;color:#5cb4ff}
+.panel h3{font-size:18px;margin:4px 0 6px;color:#fff}
+.panel p{font-size:14px;line-height:1.6;color:var(--secondary)}
+.hero-text h1{animation-delay:.12s}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"orb" "txt" "s0" "s1" "s2" "s3"}
+  .s2,.s3{text-align:left}
+  .orb-spot{height:min(78vw,420px)}
+  .hero-text{margin:0 0 var(--s3)}
+  .hero h1,html[lang] .hero h1{white-space:normal;font-size:clamp(24px,6.6vw,34px);text-wrap:balance}
+}
+
 /* Motion */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
@@ -164,7 +189,7 @@ h3{font-size:19px;line-height:1.4;font-weight:700}
 @media(max-width:768px){
   body{font-size:16px}
   .menu-btn{display:inline-flex;align-items:center}
-  .nav{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--border);flex-direction:column;gap:0;padding:8px var(--gutter) 16px}
+  .nav{display:none;position:absolute;left:0;right:0;top:68px;background:#000;border-bottom:1px solid var(--border);flex-direction:column;gap:0;padding:8px var(--gutter) 16px}
   .nav.open{display:flex}
   .nav a{padding:14px 0;border-bottom:1px solid var(--border);font-size:16px;min-height:48px}
   .nav a[aria-current=page]{border-bottom-color:var(--border);color:var(--accent)}

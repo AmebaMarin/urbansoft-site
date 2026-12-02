@@ -41,15 +41,17 @@ const body = {
   home(t, L) {
     const h = t.home;
     return `
-<section class="hero"><div class="wrap"><div class="inner">
-  <p class="eyebrow">${esc(h.hero.eyebrow)}</p>
-  <h1>${esc(h.hero.h1)}</h1>
-  <p class="lead">${esc(h.hero.lead)}</p>
-  <div class="actions"><a class="btn" href="contact/">${esc(h.hero.primary)}</a><a class="btn ghost" href="business/">${esc(h.hero.secondary)}</a></div>
+<section class="hero"><canvas id="orb" aria-hidden="true"></canvas><div class="wrap"><div class="inner hero-grid">
+  <div class="orb-spot" id="orbSpot"><span class="orb-brand">URBANSOFT</span><span class="orb-sub">${esc(h.hero.eyebrow)} · ONLINE</span></div>
+  ${h.business.items.map((it, i) => `<a class="panel side s${i}" href="business/"><span class="no">BUSINESS ${String(i + 1).padStart(2, '0')}</span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p></a>`).join('')}
+  <div class="hero-text">
+    <h1>${esc(h.hero.h1)}</h1>
+    <p class="lead">${esc(h.hero.lead)}</p>
+    <div class="actions"><a class="btn" href="contact/">${esc(h.hero.primary)}</a><a class="btn ghost" href="business/">${esc(h.hero.secondary)}</a></div>
+  </div>
 </div></div></section>
 <div class="facts"><div class="wrap"><div class="inner">${defs(h.facts, '').replace('<dl class="">', '<dl>')}</div></div></div>
 <section class="section"><div class="wrap"><div class="inner"><div class="head reveal"><p class="label">${esc(h.intro.label)}</p><h2>${esc(h.intro.h)}</h2></div><div class="prose oneline reveal" style="margin-top:32px">${h.intro.p.map((p) => `<p>${esc(p)}</p>`).join('')}</div></div></div></section>
-${split(h.business.label, h.business.h, rows(h.business.items, false), true)}
 <section class="section"><div class="wrap"><div class="inner"><div class="head reveal"><p class="label">${esc(h.caps.label)}</p><h2>${esc(h.caps.h)}</h2></div>${cols3(h.caps.items)}</div></div></section>
 ${split(h.tech.label, h.tech.h, `<div class="prose reveal"><p>${esc(h.tech.p)}</p></div><ul class="rows" style="margin-top:32px">${h.tech.items.map((s) => `<li class="row reveal" style="grid-template-columns:1fr"><span>${esc(s)}</span></li>`).join('')}</ul><p style="margin-top:24px"><a class="btn ghost sm" href="technology/">${esc(h.tech.link)}</a></p>`, true)}
 ${cta(h.cta, true)}`;
